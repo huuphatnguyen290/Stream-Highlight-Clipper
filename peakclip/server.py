@@ -64,7 +64,7 @@ def make_handler(api: API, media: Path, token: str) -> type[BaseHTTPRequestHandl
                 self.send_json(exc.status, {"error": str(exc), "requestId": request_id}, request_id)
             except (ValueError, TypeError, OverflowError) as exc:
                 self.send_json(400, {"error": str(exc), "requestId": request_id}, request_id)
-            except (BrokenPipeError, ConnectionResetError):
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
                 return
             except Exception:
                 LOG.exception("request_failed requestId=%s", request_id)

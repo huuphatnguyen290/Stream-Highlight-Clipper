@@ -6,6 +6,7 @@ from collections.abc import Callable, Mapping
 from typing import Any, Protocol
 
 from .clock import identifier, iso, timestamp
+from .comparison import comparison
 from .models import JobStatus, Stream
 
 
@@ -92,6 +93,8 @@ class API:
 
     def read(self, parts: list[str], query: Mapping[str, str], admin: bool) -> Any:
         match parts:
+            case ["detection-comparison"]:
+                return comparison()
             case ["streams"]:
                 return {"items": [stream.public() for stream in self.store.streams()]}
             case ["streams", stream_id, *resource]:
