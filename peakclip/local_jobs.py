@@ -1,3 +1,4 @@
+import json
 from typing import Any
 from uuid import uuid4
 
@@ -30,6 +31,6 @@ class LocalJobs:
                    available: float, **updates: Any) -> bool:
         with self.store.connect() as db:
             result = db.execute("UPDATE clips SET status=?, available=?, body=? WHERE id=? AND token=? AND status=?",
-                                (after, available, __import__("json").dumps({**clip, **updates}),
+                                (after, available, json.dumps({**clip, **updates}),
                                  clip["clipId"], token, before))
             return result.rowcount == 1
