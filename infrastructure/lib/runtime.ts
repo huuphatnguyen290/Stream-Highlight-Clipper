@@ -81,7 +81,7 @@ export function runtime(scope: Construct, profile: Profile, data: Data, media: s
   media.grantDelete(worker, 'clips/*');
 
   const simulator = python('Simulator', 'simulation', 900);
-  data.catalog.grant(simulator, 'dynamodb:GetItem');
+  data.catalog.grant(simulator, 'dynamodb:GetItem', 'dynamodb:PutItem');
   data.chat.grantWrite(simulator);
   const admin = new secrets.Secret(scope, 'AdminToken', {
     generateSecretString: { excludePunctuation: true, passwordLength: 40 },
