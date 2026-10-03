@@ -12,6 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 aws = ["boto3>=1.37,<2"]
 dev = ["pytest>=8.4,<10", "ruff>=0.12,<1"]
+bench = ["psutil>=6.1,<9"]
 
 [tool.setuptools.packages.find]
 include = ["peakclip*"]
