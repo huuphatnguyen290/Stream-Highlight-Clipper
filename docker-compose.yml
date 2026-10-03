@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+      target: api
+    environment:
+      PEAKCLIP_ADMIN_TOKEN: ${PEAKCLIP_ADMIN_TOKEN:-local-demo}
+    volumes:
+      - local-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+      target: web
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:5173:80"
+volumes:
+  local-data:
