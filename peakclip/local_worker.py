@@ -28,6 +28,7 @@ class LocalWorker:
         stream, clip_id = clip["streamId"], clip["clipId"]
         status = JobStatus.PROCESSING
         started = perf_counter()
+        processing_at = time()
         try:
             start, end = timestamp(clip["clipStartAt"]), timestamp(clip["clipEndAt"])
             segments = self.recorders[stream].segments(start, end)
@@ -38,6 +39,7 @@ class LocalWorker:
                 if not self.jobs.transition(clip, token, status, JobStatus.UPLOADING, time()):
                     return True
                 status = JobStatus.UPLOADING
+                publish_at = time()
                 prefix = f"clips/{stream}/{clip_id}/{token}"
                 try:
                     for name in files:
@@ -46,6 +48,7 @@ class LocalWorker:
                         clip, token, status, JobStatus.COMPLETED, time(), mediaPrefix=prefix,
                         files=files, durationSeconds=info.duration, width=info.width, height=info.height,
                         processingMode=mode, processingSeconds=round(perf_counter() - started, 3),
+                        processingStartedAtEpoch=processing_at, publishStartedAtEpoch=publish_at,
                         completedAtEpoch=time(),
                     )
                     if not updated:
