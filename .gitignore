@@ -1,6 +1,7 @@
 .tools/
 .venv/
 .env
+.peakclip-outputs.json
 .runtime/
 __pycache__/
 *.py[cod]

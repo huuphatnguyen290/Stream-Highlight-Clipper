@@ -3,7 +3,7 @@ RUN dnf install -y tar xz curl-minimal && dnf clean all
 ARG FFMPEG_SHA256=b313c7d55a61e3861b1f5c11635d0af12f5b429d9eb0fdf10ed6dd67ec6c4370
 RUN curl -fLsS https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-04-12-45/ffmpeg-n8.1.4-3-gdda796fddf-linux64-gpl-8.1.tar.xz -o /tmp/ffmpeg.tar.xz \
     && echo "$FFMPEG_SHA256  /tmp/ffmpeg.tar.xz" | sha256sum -c - \
-    && tar -xJf /tmp/ffmpeg.tar.xz --strip-components=2 --wildcards '*/bin/ffmpeg' '*/bin/ffprobe' -C /usr/local/bin \
+    && tar -xJf /tmp/ffmpeg.tar.xz -C /usr/local/bin --strip-components=2 --wildcards '*/bin/ffmpeg' '*/bin/ffprobe' \
     && rm -r /tmp/ffmpeg*
 COPY peakclip ./peakclip
 CMD ["peakclip.cloud.worker.handler"]
