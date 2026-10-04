@@ -20,6 +20,7 @@ class Window:
     baseline_rate: float
     unique_users: int
     peak_second: int
+    rise_second: int | None = None
 
     @property
     def ratio(self) -> float:
@@ -34,4 +35,6 @@ def summarize(buckets: Mapping[int, Bucket], end: int, current: int, history: in
     count = sum(bucket.messages for _, bucket in active)
     users = {user for _, bucket in active for user in bucket.users}
     peak = max(active, key=lambda pair: pair[1].messages, default=(end - 1, Bucket()))[0]
-    return Window(end, count, count / current, baseline_count / history, len(users), peak)
+    baseline_rate = baseline_count / history
+    rise = next((second for second, bucket in active if bucket.messages > baseline_rate), None)
+    return Window(end, count, count / current, baseline_rate, len(users), peak, rise)

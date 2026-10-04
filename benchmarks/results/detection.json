@@ -1,0 +1,812 @@
+{
+  "benchmark": "detection",
+  "measuredAt": "2026-12-04T14:01:11.641040+00:00",
+  "host": {
+    "system": "Windows",
+    "architecture": "AMD64",
+    "python": "3.14.7"
+  },
+  "dataset": "Seven deterministic chat-volume scenarios with synthetic chatter, emote and keyword signals",
+  "results": {
+    "3\u00d7 sliding window": {
+      "truePositives": 6,
+      "falsePositives": 0,
+      "missed": 0,
+      "duplicates": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRate": 0.0,
+      "missRate": 0.0,
+      "duplicateRate": 0.0,
+      "meanDelaySeconds": 8.0,
+      "cases": [
+        {
+          "case": "subthreshold 2x",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        },
+        {
+          "case": "exact threshold",
+          "detections": [
+            110
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            10
+          ]
+        },
+        {
+          "case": "two isolated bursts",
+          "detections": [
+            105,
+            227
+          ],
+          "truePositives": 2,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            5,
+            7
+          ]
+        },
+        {
+          "case": "sustained",
+          "detections": [
+            105
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            5
+          ]
+        },
+        {
+          "case": "overlapping bursts",
+          "detections": [
+            107
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            7
+          ]
+        },
+        {
+          "case": "ramp",
+          "detections": [
+            114
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            14
+          ]
+        },
+        {
+          "case": "near silent",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        }
+      ]
+    },
+    "Exponential moving average": {
+      "truePositives": 5,
+      "falsePositives": 0,
+      "missed": 1,
+      "duplicates": 0,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "falsePositiveRate": 0.0,
+      "missRate": 0.16666666666666666,
+      "duplicateRate": 0.0,
+      "meanDelaySeconds": 6.8,
+      "cases": [
+        {
+          "case": "subthreshold 2x",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        },
+        {
+          "case": "exact threshold",
+          "detections": [
+            110
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            10
+          ]
+        },
+        {
+          "case": "two isolated bursts",
+          "detections": [
+            105,
+            227
+          ],
+          "truePositives": 2,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            5,
+            7
+          ]
+        },
+        {
+          "case": "sustained",
+          "detections": [
+            105
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            5
+          ]
+        },
+        {
+          "case": "overlapping bursts",
+          "detections": [
+            107
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            7
+          ]
+        },
+        {
+          "case": "ramp",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 1,
+          "duplicates": 0,
+          "delays": []
+        },
+        {
+          "case": "near silent",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        }
+      ]
+    },
+    "Rolling Z-score": {
+      "truePositives": 6,
+      "falsePositives": 1,
+      "missed": 0,
+      "duplicates": 0,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1": 0.923076923076923,
+      "falsePositiveRate": 0.0006997900629811056,
+      "missRate": 0.0,
+      "duplicateRate": 0.0,
+      "meanDelaySeconds": 4.666666666666667,
+      "cases": [
+        {
+          "case": "subthreshold 2x",
+          "detections": [
+            110
+          ],
+          "truePositives": 0,
+          "falsePositives": 1,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        },
+        {
+          "case": "exact threshold",
+          "detections": [
+            105
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            5
+          ]
+        },
+        {
+          "case": "two isolated bursts",
+          "detections": [
+            103,
+            224
+          ],
+          "truePositives": 2,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            3,
+            4
+          ]
+        },
+        {
+          "case": "sustained",
+          "detections": [
+            103
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            3
+          ]
+        },
+        {
+          "case": "overlapping bursts",
+          "detections": [
+            104
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            4
+          ]
+        },
+        {
+          "case": "ramp",
+          "detections": [
+            109
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            9
+          ]
+        },
+        {
+          "case": "near silent",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        }
+      ]
+    },
+    "Median absolute deviation": {
+      "truePositives": 6,
+      "falsePositives": 1,
+      "missed": 0,
+      "duplicates": 0,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1": 0.923076923076923,
+      "falsePositiveRate": 0.0006997900629811056,
+      "missRate": 0.0,
+      "duplicateRate": 0.0,
+      "meanDelaySeconds": 4.666666666666667,
+      "cases": [
+        {
+          "case": "subthreshold 2x",
+          "detections": [
+            110
+          ],
+          "truePositives": 0,
+          "falsePositives": 1,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        },
+        {
+          "case": "exact threshold",
+          "detections": [
+            105
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            5
+          ]
+        },
+        {
+          "case": "two isolated bursts",
+          "detections": [
+            103,
+            224
+          ],
+          "truePositives": 2,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            3,
+            4
+          ]
+        },
+        {
+          "case": "sustained",
+          "detections": [
+            103
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            3
+          ]
+        },
+        {
+          "case": "overlapping bursts",
+          "detections": [
+            104
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            4
+          ]
+        },
+        {
+          "case": "ramp",
+          "detections": [
+            109
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            9
+          ]
+        },
+        {
+          "case": "near silent",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        }
+      ]
+    },
+    "Unique chatter growth": {
+      "truePositives": 6,
+      "falsePositives": 0,
+      "missed": 0,
+      "duplicates": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRate": 0.0,
+      "missRate": 0.0,
+      "duplicateRate": 0.0,
+      "meanDelaySeconds": 6.166666666666667,
+      "cases": [
+        {
+          "case": "subthreshold 2x",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        },
+        {
+          "case": "exact threshold",
+          "detections": [
+            108
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            8
+          ]
+        },
+        {
+          "case": "two isolated bursts",
+          "detections": [
+            104,
+            225
+          ],
+          "truePositives": 2,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            4,
+            5
+          ]
+        },
+        {
+          "case": "sustained",
+          "detections": [
+            104
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            4
+          ]
+        },
+        {
+          "case": "overlapping bursts",
+          "detections": [
+            105
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            5
+          ]
+        },
+        {
+          "case": "ramp",
+          "detections": [
+            111
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            11
+          ]
+        },
+        {
+          "case": "near silent",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        }
+      ]
+    },
+    "Emote frequency": {
+      "truePositives": 6,
+      "falsePositives": 0,
+      "missed": 0,
+      "duplicates": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRate": 0.0,
+      "missRate": 0.0,
+      "duplicateRate": 0.0,
+      "meanDelaySeconds": 6.833333333333333,
+      "cases": [
+        {
+          "case": "subthreshold 2x",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        },
+        {
+          "case": "exact threshold",
+          "detections": [
+            108
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            8
+          ]
+        },
+        {
+          "case": "two isolated bursts",
+          "detections": [
+            104,
+            226
+          ],
+          "truePositives": 2,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            4,
+            6
+          ]
+        },
+        {
+          "case": "sustained",
+          "detections": [
+            105
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            5
+          ]
+        },
+        {
+          "case": "overlapping bursts",
+          "detections": [
+            106
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            6
+          ]
+        },
+        {
+          "case": "ramp",
+          "detections": [
+            112
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            12
+          ]
+        },
+        {
+          "case": "near silent",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        }
+      ]
+    },
+    "Keyword frequency": {
+      "truePositives": 6,
+      "falsePositives": 0,
+      "missed": 0,
+      "duplicates": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRate": 0.0,
+      "missRate": 0.0,
+      "duplicateRate": 0.0,
+      "meanDelaySeconds": 7.833333333333333,
+      "cases": [
+        {
+          "case": "subthreshold 2x",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        },
+        {
+          "case": "exact threshold",
+          "detections": [
+            110
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            10
+          ]
+        },
+        {
+          "case": "two isolated bursts",
+          "detections": [
+            105,
+            227
+          ],
+          "truePositives": 2,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            5,
+            7
+          ]
+        },
+        {
+          "case": "sustained",
+          "detections": [
+            105
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            5
+          ]
+        },
+        {
+          "case": "overlapping bursts",
+          "detections": [
+            107
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            7
+          ]
+        },
+        {
+          "case": "ramp",
+          "detections": [
+            113
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            13
+          ]
+        },
+        {
+          "case": "near silent",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        }
+      ]
+    },
+    "Combined engagement": {
+      "truePositives": 6,
+      "falsePositives": 0,
+      "missed": 0,
+      "duplicates": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRate": 0.0,
+      "missRate": 0.0,
+      "duplicateRate": 0.0,
+      "meanDelaySeconds": 6.666666666666667,
+      "cases": [
+        {
+          "case": "subthreshold 2x",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        },
+        {
+          "case": "exact threshold",
+          "detections": [
+            108
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            8
+          ]
+        },
+        {
+          "case": "two isolated bursts",
+          "detections": [
+            104,
+            226
+          ],
+          "truePositives": 2,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            4,
+            6
+          ]
+        },
+        {
+          "case": "sustained",
+          "detections": [
+            104
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            4
+          ]
+        },
+        {
+          "case": "overlapping bursts",
+          "detections": [
+            106
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            6
+          ]
+        },
+        {
+          "case": "ramp",
+          "detections": [
+            112
+          ],
+          "truePositives": 1,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": [
+            12
+          ]
+        },
+        {
+          "case": "near silent",
+          "detections": [],
+          "truePositives": 0,
+          "falsePositives": 0,
+          "missed": 0,
+          "duplicates": 0,
+          "delays": []
+        }
+      ]
+    }
+  }
+}

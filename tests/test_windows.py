@@ -12,6 +12,7 @@ def test_windows_do_not_overlap_and_count_distinct_chatters():
     assert result.ratio == 3
     assert result.unique_users == 3
     assert result.peak_second == 3
+    assert result.rise_second == 3
 
 
 @pytest.mark.parametrize("missing", [{}, {4: Bucket(30, {"a"})}])

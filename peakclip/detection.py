@@ -52,6 +52,7 @@ class DetectorState:
         self.cooldown_until = window.end + config.cooldown_seconds
         self.previous_clip_end = end
         key = sha256(f"{stream}:{window.end}".encode()).hexdigest()[:24]
-        return Highlight(key, stream, window.end, max(window.end - config.window_seconds, window.peak_second),
+        return Highlight(key, stream, window.end,
+                         window.rise_second if window.rise_second is not None else window.peak_second,
                          window.peak_second, start, end, window.current_rate, window.baseline_rate,
                          window.ratio, window.unique_users)

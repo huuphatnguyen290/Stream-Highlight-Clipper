@@ -32,11 +32,13 @@ class Demo:
         self.recorders: dict[str, Recorder] = {}
         self.engines: dict[str, Engine] = {}
         self.chat: dict[str, deque[dict[str, str]]] = {}
+        self.receipts: dict[str, dict[int, float]] = {}
         self.counts: Counter[str] = Counter()
         self.bursts: dict[str, tuple[int, int, float]] = {}
         self.lock = threading.RLock()
         self.stop = threading.Event()
         self.processes = []
+        self.threads: list[threading.Thread] = []
         for stream_id in stream_ids:
             self.add_stream(stream_id, stream_id.replace("-", " ").title(), "Simulation")
         self.worker = LocalWorker(LocalJobs(self.store), self.recorders, self.media)
@@ -56,6 +58,7 @@ class Demo:
             self.engines[stream_id] = Engine(stream_id, now, stream.config)
             self.recorders[stream_id] = Recorder(self.directory / "retained" / stream_id)
             self.chat[stream_id] = deque(maxlen=20)
+            self.receipts[stream_id] = {}
             return stream
 
     def simulate(self, stream: str, multiplier: float, seconds: int,
@@ -88,9 +91,15 @@ class Demo:
                 events = events_for_second(stream, second, volume)
                 self.chat[stream].extend(event.wire() for event in events[-20:])
                 self.counts.update(engine.ingest(events, second + 1))
+                receipts = self.receipts[stream]
+                receipts[second] = time()
+                receipts.pop(second - engine.config.window_seconds - engine.config.allowed_lateness_seconds - 2,
+                             None)
                 for window, highlight in engine.advance(second + 1):
                     self.store.save_window(stream, engagement(window, engine.config.spike_multiplier, highlight),
-                                           clip_dict(highlight) if highlight else None,
+                                           {**clip_dict(highlight), "detectionObservedAtEpoch": time(),
+                                            "peakBucketIngestedAtEpoch": receipts.get(highlight.peak_at)}
+                                           if highlight else None,
                                            highlight.clip_end if highlight else 0)
 
     def run_engine(self) -> None:
@@ -117,7 +126,9 @@ class Demo:
 
     def start(self) -> None:
         for target in (self.run_engine, self.run_worker):
-            threading.Thread(target=target, daemon=True).start()
+            thread = threading.Thread(target=target, daemon=True)
+            self.threads.append(thread)
+            thread.start()
 
     def close(self) -> None:
         self.stop.set()
@@ -125,3 +136,8 @@ class Demo:
             process.terminate()
         for process in self.processes:
             process.wait(timeout=5)
+        for thread in self.threads:
+            thread.join(timeout=3)
+        if all(not thread.is_alive() for thread in self.threads):
+            for recorder in self.recorders.values():
+                recorder.db.close()

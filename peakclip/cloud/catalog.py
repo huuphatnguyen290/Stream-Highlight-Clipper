@@ -75,6 +75,14 @@ class Catalog:
                                   ScanIndexForward=False, Limit=limit)
         return [json.loads(row["body"]) for row in reversed(result["Items"])]
 
+    def store_demo_chat(self, stream: str, messages: list[dict[str, str]], second: int) -> None:
+        self.table.put_item(Item={"pk": f"CHAT#{stream}", "sk": "LATEST", "expires": second + 3600,
+                                  "body": json_body(messages)})
+
+    def demo_chat(self, stream: str) -> list[dict[str, str]]:
+        item = self.table.get_item(Key={"pk": f"CHAT#{stream}", "sk": "LATEST"}).get("Item")
+        return json.loads(item["body"]) if item else []
+
     def highlights(self, stream: str | None, sort: str, after: Any, limit: int,
                    start: str | None = None, end: str | None = None
                    ) -> tuple[list[dict[str, Any]], dict[str, str] | None]:

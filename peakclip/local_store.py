@@ -102,7 +102,11 @@ class LocalStore:
             if value:
                 conditions.append(clause)
                 params.append(value)
-        if after:
+        if after is not None:
+            if (not isinstance(after, list) or len(after) != len(ordering)
+                    or not all(isinstance(value, str) for value in after[-2:])
+                    or sort == "score" and type(after[0]) not in (int, float)):
+                raise ValueError("Invalid highlight cursor")
             conditions.append(f"({key}) < ({', '.join('?' for _ in ordering)})")
             params.extend(after)
         where = " WHERE " + " AND ".join(conditions) if conditions else ""

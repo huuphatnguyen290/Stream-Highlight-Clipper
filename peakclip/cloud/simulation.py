@@ -9,7 +9,8 @@ from .telemetry import metric
 
 
 def handler(event: dict[str, Any], context: Any) -> dict[str, int]:
-    stream = catalog().get_stream(event["stream"])
+    repository = catalog()
+    stream = repository.get_stream(event["stream"])
     if stream is None:
         return {"published": 0}
     warmup = stream.config.baseline_seconds + 2
@@ -21,9 +22,13 @@ def handler(event: dict[str, Any], context: Any) -> dict[str, int]:
         second = started + offset
         sleep(max(0, second - time()))
         count = round(12 * factor) if warmup <= offset < warmup + duration else 12
-        for batch in publish_batches(events_for_second(stream.stream_id, second, count,
-                                                       namespace=context.aws_request_id)):
+        events = events_for_second(stream.stream_id, second, count, namespace=context.aws_request_id)
+        successful = 0
+        for batch in publish_batches(events):
             stats = publish(client("kinesis"), os.environ["CHAT_STREAM"], batch)
-            sent += stats.successful
+            successful += stats.successful
             metric("Producer", PublishedEvents=stats.successful, FailedEvents=stats.failed)
+        sent += successful
+        if successful == len(events):
+            repository.store_demo_chat(stream.stream_id, [row.wire() for row in events[-20:]], second)
     return {"published": sent}

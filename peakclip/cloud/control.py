@@ -52,7 +52,7 @@ class CloudControl:
         return {"streamId": stream, "multiplier": multiplier, "seconds": duration}
 
     def recent_chat(self, stream: str) -> list[dict[str, str]]:
-        return []
+        return catalog().demo_chat(stream)
 
     def metrics(self) -> dict[str, Any]:
         now = datetime.now(UTC)

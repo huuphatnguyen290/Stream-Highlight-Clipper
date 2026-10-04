@@ -1,0 +1,34 @@
+{
+  "benchmark": "end-to-end",
+  "environment": "local live FFmpeg and API on loopback",
+  "measuredAt": "2026-12-04T14:06:18.792085+00:00",
+  "ratio": 3.4,
+  "attempts": 1,
+  "mode": "accurate",
+  "clipDurationSeconds": 10.0,
+  "timestampEpochSeconds": {
+    "syntheticSpikeStart": 1796393173,
+    "peakBucketIngested": 1796393174.002308,
+    "windowEnd": 1796393176.0,
+    "detectorFinished": 1796393178.0008762,
+    "requestedPostRollEnd": 1796393176.0,
+    "workerStarted": 1796393178.2158732,
+    "videoEncoded": 1796393178.707766,
+    "metadataCompleted": 1796393178.7101107,
+    "apiVisible": 1796393178.7861054
+  },
+  "latencySeconds": {
+    "spikeToDetection": 5.001,
+    "windowEndToDetection": 2.001,
+    "postRollStillNeededAtDetection": 0,
+    "detectionOrPostRollToSuccessfulWorkerStart": 0.215,
+    "workerToEncoded": 0.492,
+    "localPublish": 0.002,
+    "commitToApiPoll": 0.076,
+    "spikeToApiVisible": 5.786
+  },
+  "rangeRequest": {
+    "status": 206,
+    "loopbackFirstByteMs": 4.171
+  }
+}
