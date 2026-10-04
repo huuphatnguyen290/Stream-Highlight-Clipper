@@ -1,0 +1,23 @@
+{
+  "benchmark": "local-rate",
+  "measuredAt": "2026-12-04T14:42:55.183575+00:00",
+  "host": {
+    "system": "Windows",
+    "architecture": "AMD64",
+    "python": "3.14.7"
+  },
+  "environment": "local, in-memory, unpaced event time",
+  "events": {
+    "unique": 1500000
+  },
+  "wireRoundTrip": true,
+  "streams": 4,
+  "seconds": 22.248099599964917,
+  "uniqueEventsPerSecond": 67421.49,
+  "simulatedSecondProcessingMs": {
+    "p50": 71.161,
+    "p95": 95.388,
+    "p99": 115.083
+  },
+  "simulatedSeconds": 300
+}

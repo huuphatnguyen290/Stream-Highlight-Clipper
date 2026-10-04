@@ -1,0 +1,212 @@
+{
+  "benchmark": "video",
+  "measuredAt": "2026-12-04T14:44:17.666957+00:00",
+  "host": {
+    "system": "Windows",
+    "architecture": "AMD64",
+    "python": "3.14.7"
+  },
+  "environment": "local FFmpeg with generated test pattern",
+  "segmentSeconds": 2,
+  "durationSeconds": 8,
+  "preset": "veryfast",
+  "concurrency": 1,
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "processingMs": {
+    "p50": 299.07,
+    "p95": 896.29,
+    "p99": 896.29
+  },
+  "trials": [
+    {
+      "duration": 8.064,
+      "width": 640,
+      "height": 360,
+      "audio": true,
+      "bytes": 825119,
+      "resolution": "640x360",
+      "requestedMode": "fast",
+      "actualMode": "fast",
+      "latencyMs": 258.85,
+      "processingFactor": 0.03235621249768883,
+      "absoluteDurationErrorMs": 64.0,
+      "temporaryBytes": 1715474
+    },
+    {
+      "duration": 8.064,
+      "width": 640,
+      "height": 360,
+      "audio": true,
+      "bytes": 825119,
+      "resolution": "640x360",
+      "requestedMode": "fast",
+      "actualMode": "fast",
+      "latencyMs": 197.61,
+      "processingFactor": 0.024701712507521734,
+      "absoluteDurationErrorMs": 64.0,
+      "temporaryBytes": 1715474
+    },
+    {
+      "duration": 8.064,
+      "width": 640,
+      "height": 360,
+      "audio": true,
+      "bytes": 825119,
+      "resolution": "640x360",
+      "requestedMode": "fast",
+      "actualMode": "fast",
+      "latencyMs": 220.16,
+      "processingFactor": 0.02751985000213608,
+      "absoluteDurationErrorMs": 64.0,
+      "temporaryBytes": 1715474
+    },
+    {
+      "duration": 8.0,
+      "width": 640,
+      "height": 360,
+      "audio": true,
+      "bytes": 732740,
+      "resolution": "640x360",
+      "requestedMode": "accurate",
+      "actualMode": "accurate",
+      "latencyMs": 380.75,
+      "processingFactor": 0.04759357500006445,
+      "absoluteDurationErrorMs": 0.0,
+      "temporaryBytes": 1621602
+    },
+    {
+      "duration": 8.0,
+      "width": 640,
+      "height": 360,
+      "audio": true,
+      "bytes": 732740,
+      "resolution": "640x360",
+      "requestedMode": "accurate",
+      "actualMode": "accurate",
+      "latencyMs": 334.1,
+      "processingFactor": 0.041762950000702403,
+      "absoluteDurationErrorMs": 0.0,
+      "temporaryBytes": 1621602
+    },
+    {
+      "duration": 8.0,
+      "width": 640,
+      "height": 360,
+      "audio": true,
+      "bytes": 732740,
+      "resolution": "640x360",
+      "requestedMode": "accurate",
+      "actualMode": "accurate",
+      "latencyMs": 350.78,
+      "processingFactor": 0.043847824999829754,
+      "absoluteDurationErrorMs": 0.0,
+      "temporaryBytes": 1621602
+    },
+    {
+      "duration": 8.064,
+      "width": 1280,
+      "height": 720,
+      "audio": true,
+      "bytes": 2800479,
+      "resolution": "1280x720",
+      "requestedMode": "fast",
+      "actualMode": "fast",
+      "latencyMs": 299.07,
+      "processingFactor": 0.03738357499241829,
+      "absoluteDurationErrorMs": 64.0,
+      "temporaryBytes": 5727461
+    },
+    {
+      "duration": 8.064,
+      "width": 1280,
+      "height": 720,
+      "audio": true,
+      "bytes": 2800479,
+      "resolution": "1280x720",
+      "requestedMode": "fast",
+      "actualMode": "fast",
+      "latencyMs": 240.76,
+      "processingFactor": 0.03009494999423623,
+      "absoluteDurationErrorMs": 64.0,
+      "temporaryBytes": 5727461
+    },
+    {
+      "duration": 8.064,
+      "width": 1280,
+      "height": 720,
+      "audio": true,
+      "bytes": 2800479,
+      "resolution": "1280x720",
+      "requestedMode": "fast",
+      "actualMode": "fast",
+      "latencyMs": 237.17,
+      "processingFactor": 0.02964583750872407,
+      "absoluteDurationErrorMs": 64.0,
+      "temporaryBytes": 5727461
+    },
+    {
+      "duration": 8.0,
+      "width": 1280,
+      "height": 720,
+      "audio": true,
+      "bytes": 2362349,
+      "resolution": "1280x720",
+      "requestedMode": "accurate",
+      "actualMode": "accurate",
+      "latencyMs": 896.29,
+      "processingFactor": 0.11203568750352133,
+      "absoluteDurationErrorMs": 0.0,
+      "temporaryBytes": 5286823
+    },
+    {
+      "duration": 8.0,
+      "width": 1280,
+      "height": 720,
+      "audio": true,
+      "bytes": 2362349,
+      "resolution": "1280x720",
+      "requestedMode": "accurate",
+      "actualMode": "accurate",
+      "latencyMs": 854.29,
+      "processingFactor": 0.10678615000506397,
+      "absoluteDurationErrorMs": 0.0,
+      "temporaryBytes": 5286823
+    },
+    {
+      "duration": 8.0,
+      "width": 1280,
+      "height": 720,
+      "audio": true,
+      "bytes": 2362349,
+      "resolution": "1280x720",
+      "requestedMode": "accurate",
+      "actualMode": "accurate",
+      "latencyMs": 818.68,
+      "processingFactor": 0.10233463750046212,
+      "absoluteDurationErrorMs": 0.0,
+      "temporaryBytes": 5286823
+    }
+  ],
+  "memoryGroups": [
+    {
+      "resolution": "640x360",
+      "requestedMode": "fast",
+      "peakCombinedChildRssBytes": 45400064
+    },
+    {
+      "resolution": "640x360",
+      "requestedMode": "accurate",
+      "peakCombinedChildRssBytes": 79417344
+    },
+    {
+      "resolution": "1280x720",
+      "requestedMode": "fast",
+      "peakCombinedChildRssBytes": 90767360
+    },
+    {
+      "resolution": "1280x720",
+      "requestedMode": "accurate",
+      "peakCombinedChildRssBytes": 187813888
+    }
+  ]
+}

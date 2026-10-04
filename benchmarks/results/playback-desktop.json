@@ -1,0 +1,59 @@
+{
+  "benchmark": "browser-playback",
+  "measuredAt": "2026-12-04T14:43:03.513Z",
+  "host": "127.0.0.1",
+  "profile": "desktop",
+  "throttling": "none",
+  "samples": [
+    {
+      "navigationToFirstFrameMs": 1277.8,
+      "playToFirstFrameMs": 61,
+      "mediaResponses": [
+        {
+          "cache": null,
+          "status": 206
+        }
+      ]
+    },
+    {
+      "navigationToFirstFrameMs": 886.78,
+      "playToFirstFrameMs": 54.8,
+      "mediaResponses": [
+        {
+          "cache": null,
+          "status": 206
+        }
+      ]
+    },
+    {
+      "navigationToFirstFrameMs": 884.81,
+      "playToFirstFrameMs": 54.6,
+      "mediaResponses": [
+        {
+          "cache": null,
+          "status": 206
+        }
+      ]
+    },
+    {
+      "navigationToFirstFrameMs": 902.65,
+      "playToFirstFrameMs": 68.3,
+      "mediaResponses": [
+        {
+          "cache": null,
+          "status": 206
+        }
+      ]
+    },
+    {
+      "navigationToFirstFrameMs": 884.02,
+      "playToFirstFrameMs": 52.2,
+      "mediaResponses": [
+        {
+          "cache": null,
+          "status": 206
+        }
+      ]
+    }
+  ]
+}
