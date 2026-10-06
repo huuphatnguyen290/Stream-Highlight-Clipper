@@ -1,0 +1,244 @@
+openapi: 3.1.0
+info:
+  title: PeakClip API
+  version: 0.1.0
+servers:
+  - url: /api
+paths:
+  /streams:
+    get:
+      operationId: listStreams
+      responses:
+        '200':
+          description: Registered streams
+    post:
+      operationId: registerStream
+      security: [{ admin: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [streamId, title]
+              properties:
+                streamId: { $ref: '#/components/schemas/Identifier' }
+                title: { type: string, minLength: 1, maxLength: 120 }
+                category: { type: string, minLength: 1, maxLength: 40 }
+                hlsUrl: { type: string, format: uri, description: Required for AWS stream registration }
+                detection: { $ref: '#/components/schemas/DetectionSettings' }
+      responses:
+        '201': { description: Registered stream }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /streams/{streamId}:
+    parameters: [{ $ref: '#/components/parameters/Stream' }]
+    get:
+      operationId: getStream
+      responses:
+        '200': { description: Stream metadata and detection settings }
+        '404': { $ref: '#/components/responses/Error' }
+  /streams/{streamId}/highlights:
+    parameters: [{ $ref: '#/components/parameters/Stream' }]
+    get:
+      operationId: streamHighlights
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/From'
+        - $ref: '#/components/parameters/To'
+      responses:
+        '200': { $ref: '#/components/responses/Highlights' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /streams/{streamId}/engagement:
+    parameters: [{ $ref: '#/components/parameters/Stream' }]
+    get:
+      operationId: engagementSeries
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 3600, default: 180 }
+      responses:
+        '200': { description: Time-ordered chat rate, baseline, threshold, ratio and optional highlight markers }
+        '404': { $ref: '#/components/responses/Error' }
+  /streams/{streamId}/chat:
+    parameters: [{ $ref: '#/components/parameters/Stream' }]
+    get:
+      operationId: recentSyntheticChat
+      responses:
+        '200': { description: Recent synthetic chat messages }
+        '404': { $ref: '#/components/responses/Error' }
+  /streams/{streamId}/simulate:
+    parameters: [{ $ref: '#/components/parameters/Stream' }]
+    post:
+      operationId: triggerSimulator
+      security: [{ admin: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                multiplier: { type: number, minimum: 1, maximum: 30, default: 5 }
+                seconds: { type: integer, minimum: 1, maximum: 120, default: 8 }
+                detection: { $ref: '#/components/schemas/DetectionSettings' }
+      responses:
+        '202': { description: Spike scheduled }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /highlights:
+    get:
+      operationId: listHighlights
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/From'
+        - $ref: '#/components/parameters/To'
+      responses:
+        '200': { $ref: '#/components/responses/Highlights' }
+        '400': { $ref: '#/components/responses/Error' }
+  /highlights/{clipId}:
+    parameters: [{ $ref: '#/components/parameters/Clip' }]
+    get:
+      operationId: getHighlight
+      responses:
+        '200':
+          description: Clip metadata and processing status
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Clip' }
+        '404': { $ref: '#/components/responses/Error' }
+  /highlights/{clipId}/playback:
+    parameters: [{ $ref: '#/components/parameters/Clip' }]
+    get:
+      operationId: getPlayback
+      responses:
+        '200': { description: Thumbnail and rendition URLs }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /jobs/{jobId}:
+    parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/Identifier' }
+    get:
+      operationId: getJob
+      responses:
+        '200': { description: Clip job state and attempt count }
+        '404': { $ref: '#/components/responses/Error' }
+  /pipeline:
+    get:
+      operationId: activeJobs
+      responses:
+        '200': { description: Up to thirty current jobs }
+  /metrics:
+    get:
+      operationId: environmentMetrics
+      security: [{ admin: [] }]
+      responses:
+        '200': { description: Local event counts or recent CloudWatch time series }
+        '401': { $ref: '#/components/responses/Error' }
+  /detection-comparison:
+    get:
+      operationId: detectionComparison
+      responses:
+        '200': { description: Measured detector results from synthetic datasets }
+components:
+  securitySchemes:
+    admin: { type: http, scheme: bearer }
+  parameters:
+    Stream:
+      name: streamId
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Identifier' }
+    Clip:
+      name: clipId
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Identifier' }
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string, maxLength: 4096 }
+    Sort:
+      name: sort
+      in: query
+      schema: { type: string, enum: [recent, score], default: recent }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 24 }
+    From:
+      name: from
+      in: query
+      schema: { type: string, format: date-time }
+    To:
+      name: to
+      in: query
+      schema: { type: string, format: date-time }
+  responses:
+    Error:
+      description: Structured application error
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error, requestId]
+            properties:
+              error: { type: string }
+              requestId: { type: string }
+    Highlights:
+      description: Highlight page
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [items, nextCursor]
+            properties:
+              items:
+                type: array
+                items: { $ref: '#/components/schemas/Clip' }
+              nextCursor: { type: [string, 'null'] }
+  schemas:
+    Identifier:
+      type: string
+      pattern: '^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$'
+    DetectionSettings:
+      type: object
+      additionalProperties: false
+      properties:
+        window_seconds: { type: integer, minimum: 1 }
+        baseline_seconds: { type: integer, minimum: 1 }
+        spike_multiplier: { type: number, exclusiveMinimum: 1, maximum: 100 }
+        minimum_messages: { type: integer, minimum: 1 }
+        evaluation_interval_seconds: { type: integer, minimum: 1 }
+        cooldown_seconds: { type: integer, minimum: 0 }
+        allowed_lateness_seconds: { type: integer, minimum: 0 }
+        pre_roll_seconds: { type: integer, minimum: 0 }
+        post_roll_seconds: { type: integer, minimum: 0 }
+        reaction_delay_seconds: { type: integer, minimum: 0 }
+    Clip:
+      type: object
+      required: [clipId, streamId, detectedAt, status, spikeRatio]
+      properties:
+        clipId: { $ref: '#/components/schemas/Identifier' }
+        streamId: { $ref: '#/components/schemas/Identifier' }
+        detectedAt: { type: string, format: date-time }
+        clipStartAt: { type: string, format: date-time }
+        clipEndAt: { type: string, format: date-time }
+        spikeRatio: { type: number }
+        durationSeconds: { type: number }
+        currentChatRate: { type: number }
+        baselineChatRate: { type: number }
+        attempts: { type: integer }
+        status:
+          type: string
+          enum: [DETECTED, WAITING_FOR_SEGMENTS, QUEUED, PROCESSING, UPLOADING, COMPLETED, RETRYABLE_FAILURE, TERMINAL_FAILURE]
