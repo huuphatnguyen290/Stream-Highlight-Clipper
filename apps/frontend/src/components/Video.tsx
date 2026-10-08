@@ -8,25 +8,29 @@ export function LiveVideo({ url }: { url: string }) {
     if (!element) return;
     let dispose = () => {};
     let active = true;
-    if (element.canPlayType('application/vnd.apple.mpegurl')) {
+    const startNative = () => {
+      if (!active) return;
+      if (!element.canPlayType('application/vnd.apple.mpegurl')) {
+        setFailure('This browser cannot play the live HLS feed.');
+        return;
+      }
       element.src = url;
       dispose = () => element.removeAttribute('src');
-    } else {
-      void import('hls.js').then(({ default: Hls }) => {
-        if (!active) return;
-        if (!Hls.isSupported()) {
-          setFailure('This browser cannot play the live HLS feed.');
-          return;
-        }
-        const player = new Hls({ liveSyncDurationCount: 3, maxBufferLength: 20 });
-        player.loadSource(url);
-        player.attachMedia(element);
-        player.on(Hls.Events.ERROR, (_event, data) => {
-          if (data.fatal) setFailure('Live video is temporarily unavailable. Reload to retry.');
-        });
-        dispose = () => player.destroy();
-      }).catch(() => { if (active) setFailure('The live player failed to load.'); });
-    }
+    };
+    void import('hls.js').then(({ default: Hls }) => {
+      if (!active) return;
+      if (!Hls.isSupported()) {
+        startNative();
+        return;
+      }
+      const player = new Hls({ liveSyncDurationCount: 3, maxBufferLength: 20 });
+      player.on(Hls.Events.ERROR, (_event, data) => {
+        if (data.fatal) setFailure('Live video is temporarily unavailable. Reload to retry.');
+      });
+      dispose = () => player.destroy();
+      player.attachMedia(element);
+      player.loadSource(url);
+    }).catch(startNative);
     return () => { active = false; dispose(); };
   }, [url]);
 

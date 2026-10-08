@@ -30,6 +30,12 @@ test('detects a live chat spike and plays the generated MP4 in the browser', asy
   await expect(page.getByRole('img', { name: /Chat volume against/ })).toBeVisible();
   const live = page.getByLabel('Live stream video');
   await expect.poll(() => live.evaluate((element: HTMLVideoElement) => element.readyState)).toBeGreaterThan(1);
+  const livePosition = await live.evaluate(async (element: HTMLVideoElement) => {
+    await element.play();
+    return element.currentTime;
+  });
+  await expect.poll(() => live.evaluate((element: HTMLVideoElement) => element.currentTime))
+    .toBeGreaterThan(livePosition + 0.3);
   if (screenshots) await page.screenshot({ path: path.join(screenshots, 'live-monitor.png'), fullPage: true });
 
   await page.setViewportSize({ width: 390, height: 844 });
